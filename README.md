@@ -1,40 +1,16 @@
 # Algorithms from Scratch
 
-This project aims to implement various machine learning algorithms from scratch using Python. The goal is to provide a deeper understanding of how these algorithms work under the hood.
+A study repository for understanding ML algorithms by implementing them in Python and then applying them with libraries.
 
-## Project Structure
+| Start here | What to study |
+|---|---|
+| [Basics](basics/) and [optimization](optimization/) | Evaluation metrics, probability, loss functions, gradient descent |
+| [Supervised learning](supervised/) | Linear models, trees, and support vector machines |
+| [Neural networks](supervised/neural_networks/) | Start with the [from-scratch MLP](supervised/neural_networks/multi_layer_perceptron.py) and [CNN](supervised/neural_networks/cnn.py), then move to [PyTorch exercises](supervised/neural_networks/pytorch/) |
+| [NLP lab](supervised/nlp/) | TF-IDF and a Naive Bayes classifier for news articles |
+| [Unsupervised learning](unsupervised/) and [reinforcement learning](reinforcement/) | Clustering, dimensionality reduction, Q-learning, and DQN |
+| [Applied notebooks](notebooks/) | Practice projects |
 
-- `supervised/`: Implementations of supervised learning algorithms
-- `unsupervised/`: Implementations of unsupervised learning algorithms
-- `reinforcement/`: Implementations of reinforcement learning algorithms
-- `utils/`: Utility functions for data preprocessing, evaluation, and visualization
-- `datasets/`: Sample datasets for testing and examples
-- `examples/`: Jupyter notebooks with usage examples
-- `tests/`: Unit tests for the implemented algorithms
+The original exercises use the repository's [requirements](requirements.txt). The imported [PyTorch](supervised/neural_networks/pytorch/) and [NLP](supervised/nlp/) labs have separate setup instructions. Older exploratory notebooks may need their original dependencies or data.
 
-## Getting Started
-
-1. Clone this repository
-2. Install the required dependencies:  
-    ```bash
-    uv pip install -r requirements.txt
-    ```
-3. Create a virtual environment using `uv`:
-    ```bash
-    uv venv .venv
-    source .venv/bin/activate
-    ```
-4. Explore the implementations in the respective directories
-5. Run the example notebooks to see the algorithms in action
-
-## Data Management
-
-Please note that large dataset files such as `.csv`, `.pkl`, `.parquet`, etc., are excluded from the Git repository. You can manually add your own datasets to the `datasets/` folder for testing purposes.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+The NLP lab retains its [MIT license](supervised/nlp/LICENSE). See each source for applicable terms; no new repository-wide license was added by the consolidation.

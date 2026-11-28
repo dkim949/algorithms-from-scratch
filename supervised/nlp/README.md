@@ -1,3 +1,20 @@
+# NLP lab: Naive Bayes news classification
+
+From this directory, use a separate Python 3.11 environment:
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r naive_bayes_news_clf/requirements.txt
+python naive_bayes_news_clf/run.py
+```
+
+The full example fetches 20 Newsgroups via scikit-learn if it is not cached locally. The [original notebook](naive_bayes_news_clf/notebooks/naive_bayes_news_clf.ipynb) is also preserved. The old Conda export is kept for reference; use the lab requirements above for a new environment.
+
+Imported from [natural_language_processing](https://github.com/dkim949/natural_language_processing), with its [MIT license](LICENSE).
+
+## Original project description
+
 # Natural Language Processing Projects
 
 This repository contains various projects focused on different aspects of Natural Language Processing (NLP). Each subproject is organized in its own directory and tackles a specific NLP problem or use case.

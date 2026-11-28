@@ -1,9 +1,6 @@
-# from src.data_processing import load_data, vectorize_data
-# from src.model_training import train_model
-# from src.model_evaluation import evaluate_model
-from data_processing import load_data, vectorize_data
-from model_training import train_model
-from model_evaluation import evaluate_model
+from .data_processing import load_data, vectorize_data
+from .model_training import train_model
+from .model_evaluation import evaluate_model
 
 
 def main():
