@@ -48,3 +48,20 @@ outputs/
 artifacts/
 checkpoints/
 logs/
+
+# 재배치한 예제의 의존성 목록과 배포 데이터
+!/labs/pytorch/requirements.txt
+!/labs/nlp/naive_bayes_news_clf/requirements.txt
+!/labs/nlp/naive_bayes_news_clf/data/
+/labs/nlp/naive_bayes_news_clf/data/**
+!/labs/nlp/naive_bayes_news_clf/data/raw/
+!/labs/nlp/naive_bayes_news_clf/data/raw/sample.txt
+!/labs/nlp/naive_bayes_news_clf/data/processed/
+!/labs/nlp/naive_bayes_news_clf/data/processed/sample.txt
+!/projects/epl/data/
+/projects/epl/data/**
+!/projects/epl/data/epl_results.csv
+!/projects/epl/data/raw/
+!/projects/epl/data/raw/sample.txt
+!/projects/epl/data/processed/
+!/projects/epl/data/processed/sample.txt
