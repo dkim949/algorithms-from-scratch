@@ -1,25 +1,26 @@
 # Algorithms from Scratch
 
-A collection of Python implementations and notebook exercises for studying machine learning, from algorithm mechanics to library-based practice.
+Study machine learning through Python implementations, framework exercises, and projects with real datasets.
 
 ## Start here
 
-1. Review [gradient descent](optimization/optimization03_gradient_descent.ipynb) and [evaluation metrics](basics/clf_eval_metrics.ipynb). The metrics notebook references a Windows font; adjust its first cell if that font is unavailable.
-2. Read the [gradient-descent linear regression implementation](supervised/linear_models/linear_regression_gradient_descent.py) and explore its [notebook](supervised/linear_models/linear_regression.ipynb). Run the notebook with its working directory set to `supervised/linear_models/` so its sibling imports resolve.
-3. Compare the NumPy [multilayer perceptron implementation](supervised/neural_networks/multi_layer_perceptron.py) with the [PyTorch tensor and autograd tutorial](supervised/neural_networks/pytorch/notebooks/torch_tutorial_01_basics.ipynb).
+1. Visualize how the learning rate changes the path of [gradient descent](foundations/optimization/03_gradient_descent.ipynb).
+2. Read the [gradient-descent implementation](supervised/linear_models/linear_regression_gradient_descent.py), then compare it with the normal equation in the [linear regression notebook](supervised/linear_models/linear_regression.ipynb). Run the notebook from `supervised/linear_models/` so it can import both modules.
+3. Compare a [NumPy multilayer perceptron](supervised/neural_networks/multi_layer_perceptron.py) with [PyTorch tensors and autograd](labs/pytorch/notebooks/01_tensor_basics.ipynb). The PyTorch lab has its own environment.
 
-## Explore
+## Learning index
 
-| Area | Starting points |
-|---|---|
-| Foundations | [Basics](basics/), [data manipulation](data_manipulation/), and [optimization](optimization/) |
-| Direct implementations | [Linear models](supervised/linear_models/), [decision trees](supervised/tree_based/decision_tree.py), [neural networks](supervised/neural_networks/multi_layer_perceptron.py), and [k-means](unsupervised/clustering/k_means.py). Some use libraries for supporting operations. |
-| Framework and library practice | [PyTorch tutorials](supervised/neural_networks/pytorch/README.md) and [TF-IDF / Naive Bayes NLP lab](supervised/nlp/README.md) using scikit-learn |
-| Other topics | [SVMs](supervised/svm/), [clustering](unsupervised/clustering/), other [unsupervised learning](unsupervised/), [reinforcement learning](reinforcement/), and [applied notebooks](notebooks/) |
+| Area | Examples | What you will do |
+|---|---|---|
+| Foundations | [Classification metrics](foundations/basics/classification_metrics.ipynb) · [Sorting](foundations/data_manipulation/sorting.ipynb) · [Linear programming](foundations/optimization/04_linear_programming.ipynb) | Plot a precision–recall curve, implement sorting algorithms, or solve a constrained optimization problem. |
+| Supervised algorithms | [Decision trees](supervised/tree_based/decision_tree.ipynb) · [SVM](supervised/svm/svm.ipynb) · [CNN](supervised/neural_networks/cnn.ipynb) | Implement tree splits and an SVM update. The CNN exercise compares NumPy operations with Keras layers. |
+| Unsupervised learning | [Latent Dirichlet allocation](unsupervised/latent_dirichlet_allocation.ipynb) · [Latent semantic indexing](unsupervised/latent_semantic_indexing.ipynb) | Inspect a Gibbs sampler in the LDA exercise. The LSI exercise uses scikit-learn TF-IDF and truncated SVD on the same BBC corpus. |
+| Library labs | [PyTorch](labs/pytorch/README.md) · [NLP with scikit-learn](labs/nlp/README.md) · [GLMs with statsmodels](labs/statsmodels/README.md) · [ResNet with Keras](labs/keras/README.md) | Practice with a library. Each lab describes its environment and data. |
+| Projects | [Premier League analysis and prediction](projects/epl/README.md) · [Credit card clustering](projects/credit_card_clustering/README.md) | Analyze match results with Streamlit or compare clustering methods on cardholder data. |
 
-## Setup and data
+## Environment and data
 
-The root [requirements.txt](requirements.txt) lists pinned packages for the original exercises; [.python-version](.python-version) specifies Python 3.8.10. From the repository root, a starting setup is:
+The original exercises use [Python 3.8.10](.python-version) and the [pinned root dependencies](requirements.txt). From the repository root on macOS or Linux:
 
 ```sh
 python3.8 -m venv .venv
@@ -28,13 +29,12 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-The activation command above is for macOS/Linux. Some notebooks need additional dependencies or data; sample CSVs are in [data/](data/).
+Shared sample CSVs are in [data/](data/). Project guides give the working directory and dataset for each exercise. The PyTorch and NLP labs each use a separate Python 3.11 environment. Some older exercises need local adjustments, such as the Windows font path in the classification metrics notebook.
 
-- **PyTorch:** Use the [separate Python 3.11 setup](supervised/neural_networks/pytorch/README.md), and also install `pandas` in that environment: the first tutorial imports it, but the linked install command omits it. Tensor, autograd, and model-definition cells can be explored without a GPU or dataset, but sequential execution reaches FashionMNIST download cells before autograd; CIFAR10 cells also download data. A later cell requests pretrained VGG16 weights. Some older notebooks contain CUDA-specific cells or require other data and dependencies.
-- **NLP:** Use the [separate Python 3.11 environment and pip requirements](supervised/nlp/README.md). The news-classification pipeline fetches 20 Newsgroups if it is not cached locally.
+## Adding an exercise
 
-The setup commands and exercise execution have not been verified as part of this README update.
+Keep an implementation beside the notebook that imports it. Put framework tutorials in `labs/` and dataset-specific applications in `projects/`. Use `snake_case` filenames and number lessons when they have a reading order. Open each notebook with its learning goal and any data or environment it needs. Keep empty files and outlines out of the learning index.
 
 ## License
 
-The NLP lab retains its [MIT license](supervised/nlp/LICENSE). Check the applicable terms for other material; this does not establish a repository-wide license.
+The [MIT license](labs/nlp/LICENSE) applies to the NLP lab. The [BBC dataset notice](unsupervised/bbc/README.TXT) describes attribution for the topic-modeling corpus.
