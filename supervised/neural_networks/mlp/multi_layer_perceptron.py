@@ -1,94 +1,113 @@
+"""Multilayer perceptron from scratch.
+
+Idea
+----
+A stack of affine maps and tanh nonlinearities. Training minimizes squared
+error with backpropagation.
+
+Math
+----
+For layer i,
+
+    Z_i = A_{i-1} W_i + b_i
+    A_i = tanh(Z_i)
+
+The loss on a batch of m rows is
+
+    J = (1 / m) * ||A_L - y||^2
+
+Weights use He initialization from ``numpy.random.default_rng(seed)``.
+"""
+
 import numpy as np
 
+
+# 1. Model -------------------------------------------------------------------
 class MLP:
-    def __init__(self, layer_sizes):
+    """Feedforward network with tanh hidden units and squared error."""
+
+    def __init__(self, layer_sizes, seed=0):
+        """``layer_sizes`` is one width per layer, input first and output last.
+
+        Example: ``[4, 6, 3, 2]`` is 4 inputs, two hidden layers, and 2 outputs.
         """
-        layer_sizes: 각 층의 뉴런 수를 담은 리스트
-        예: [4, 6, 3, 2] -> 입력층 4개, 첫 번째 은닉층 6개, 두 번째 은닉층 3개, 출력층 2개
-        """
-        self.layer_sizes = layer_sizes
+        self.layer_sizes = list(layer_sizes)
         self.n_layers = len(layer_sizes) - 1
-        
-        # 가중치와 편향 초기화
+        self.seed = seed
+        rng = np.random.default_rng(seed)
         self.weights = []
         self.biases = []
-        
         for i in range(self.n_layers):
-            # He 초기화 사용
-            w = np.random.randn(layer_sizes[i], layer_sizes[i+1]) * np.sqrt(2.0/layer_sizes[i])
-            b = np.zeros(layer_sizes[i+1])
-            
-            self.weights.append(w)
-            self.biases.append(b)
-    
+            fan_in = layer_sizes[i]
+            fan_out = layer_sizes[i + 1]
+            weight = rng.normal(0.0, np.sqrt(2.0 / fan_in), size=(fan_in, fan_out))
+            bias = np.zeros(fan_out)
+            self.weights.append(weight)
+            self.biases.append(bias)
+
     def tanh(self, x):
         return np.tanh(x)
-    
+
     def tanh_derivative(self, x):
-        return 1 - np.tanh(x)**2
-    
+        return 1.0 - np.tanh(x) ** 2
+
+    # 2. Forward and backward ------------------------------------------------
     def forward(self, X):
-        """순전파 수행"""
-        self.activations = [X]  # 각 층의 활성화값 저장
-        self.z_values = []      # 활성화 함수 적용 전의 값 저장
-        
-        A = X
+        """Return the network output and store activations for the backward pass."""
+        self.activations = [X]
+        self.z_values = []
+        activation = X
         for i in range(self.n_layers):
-            Z = np.dot(A, self.weights[i]) + self.biases[i]
-            self.z_values.append(Z)
-            
-            A = self.tanh(Z)
-            self.activations.append(A)
-        
-        return A
-    
+            pre_activation = activation @ self.weights[i] + self.biases[i]
+            self.z_values.append(pre_activation)
+            activation = self.tanh(pre_activation)
+            self.activations.append(activation)
+        return activation
+
     def backward(self, X, y, learning_rate=0.01):
-        """역전파 수행"""
-        m = X.shape[0]  # 배치 크기
-        
-        # 출력층에서의 오차
-        dA = 2 * (self.activations[-1] - y) / m  # MSE 손실의 미분
-        
+        """One full-batch gradient step on squared error."""
+        batch = X.shape[0]
+        grad_activation = 2.0 * (self.activations[-1] - y) / batch
         for i in reversed(range(self.n_layers)):
-            dZ = dA * self.tanh_derivative(self.z_values[i])
-            
-            # 가중치와 편향에 대한 그래디언트 계산
-            dW = np.dot(self.activations[i].T, dZ)
-            dB = np.sum(dZ, axis=0)
-            
-            # 이전 층으로의 그래디언트
+            grad_pre = grad_activation * self.tanh_derivative(self.z_values[i])
+            grad_weight = self.activations[i].T @ grad_pre
+            grad_bias = np.sum(grad_pre, axis=0)
             if i > 0:
-                dA = np.dot(dZ, self.weights[i].T)
-            
-            # 가중치와 편향 업데이트
-            self.weights[i] -= learning_rate * dW
-            self.biases[i] -= learning_rate * dB
-    
+                grad_activation = grad_pre @ self.weights[i].T
+            self.weights[i] -= learning_rate * grad_weight
+            self.biases[i] -= learning_rate * grad_bias
+
     def train(self, X, y, epochs=1000, learning_rate=0.01, verbose=True):
-        """모델 학습"""
+        """Fit for ``epochs`` full-batch steps. Returns loss and one weight trace."""
         losses = []
-        weights_history = []  # 첫 번째 층의 첫 번째 가중치 추적  (시각화를 위해)
-        
+        weights_history = []
         for epoch in range(epochs):
-            # 순전파
-            y_pred = self.forward(X)
-            
-            # 손실 계산
-            loss = np.mean((y_pred - y) ** 2)
+            prediction = self.forward(X)
+            loss = float(np.mean((prediction - y) ** 2))
             losses.append(loss)
-            
-            # 특정 가중치 추적 (예: 첫 번째 층의 첫 번째 가중치)  (시각화를 위해)
             weights_history.append(self.weights[0][0, 0])
-            
-            # 역전파
             self.backward(X, y, learning_rate)
-            
-            # 진행상황 출력
             if verbose and epoch % 100 == 0:
-                print(f"Epoch {epoch}, Loss: {loss:.6f}, Weight: {self.weights[0][0, 0]:.6f}")
-        
+                print(
+                    f"Epoch {epoch}, Loss: {loss:.6f}, "
+                    f"Weight: {self.weights[0][0, 0]:.6f}"
+                )
         return losses, weights_history
-    
+
     def predict(self, X):
-        """예측 수행"""
+        """Run the forward pass."""
         return self.forward(X)
+
+
+# 3. Demo --------------------------------------------------------------------
+def _demo():
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(40, 2))
+    y = np.tanh(X @ np.array([[0.8], [-0.4]]))
+    model = MLP([2, 4, 1], seed=0)
+    losses, _trace = model.train(X, y, epochs=200, learning_rate=0.05, verbose=False)
+    print(f"loss {losses[0]:.4f} -> {losses[-1]:.4f}")
+
+
+if __name__ == "__main__":
+    _demo()
