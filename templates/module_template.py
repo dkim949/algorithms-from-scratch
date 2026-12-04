@@ -1,18 +1,14 @@
 """Template for a from-scratch module. Copy this file and replace the model.
 
-Idea
-----
-This placeholder predicts the training mean of ``y``. It exists so the file
-shape is visible: docstring, numbered sections, ``fit`` / ``predict``, a
-seed, and a demo. Swap the mean for the algorithm you are studying.
+The notebook's Generate section is the learner's attempt. Write that
+attempt before asking a model for it. An AI-written explanation is an
+answer key, not a substitute for the attempt.
 
-Math
-----
+pytest compares this module to a reference library. Do not put that
+comparison in the notebook, and do not import the library at module level.
+
 The constant that minimizes squared error on the training rows is
-
-    y_hat = (1 / m) * sum_i y_i
-
-Nothing in the class is random. ``seed`` is accepted so a copied module
+``y_hat = (1 / m) * sum_i y_i``. ``seed`` is accepted so a copied module
 already has a place to build ``numpy.random.default_rng``.
 """
 
@@ -35,6 +31,7 @@ class MeanBaseline:
     def fit(self, X, y):
         """Store the mean of ``y``. ``X`` is accepted and not used."""
         del X
+        # y_hat = (1 / m) * sum_i y_i
         self.mean_ = float(np.mean(_as_1d(y)))
         return self
 
@@ -55,14 +52,6 @@ def _demo():
     model = MeanBaseline(seed=0)
     model.fit(X, y)
     print(f"training mean={model.mean_:.4f}")
-    # A reference library belongs only in this demo, and only as a check.
-    try:
-        from sklearn.dummy import DummyRegressor
-    except ImportError:
-        return
-    reference = DummyRegressor(strategy="mean").fit(X, y)
-    gap = abs(model.predict(X)[0] - reference.predict(X)[0])
-    print(f"gap versus DummyRegressor={gap:.6f}")
 
 
 if __name__ == "__main__":

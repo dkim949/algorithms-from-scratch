@@ -44,20 +44,24 @@ Run a module demo from the repository root with `python path/to/module.py` only 
 
 ## Notebook shape
 
-Copy [templates/notebook_template.ipynb](templates/notebook_template.ipynb). Use these sections, in this order:
+Copy [templates/notebook_template.ipynb](templates/notebook_template.ipynb). Sections, in this order:
 
-1. Title and one-line idea
-2. Intuition, with a diagram
-3. Math
-4. Implementation from scratch
-5. Verify against a reference library
-6. Experiments and visualization
-7. Pitfalls and takeaways
-8. References
+1. Predict. Two to four questions, asked before any code runs. Hide the answers in a `<details>` block at the end.
+2. Worked example. A minimal implementation. Label subgoals as comments (`# Step 1: ...`). Put each equation in a comment on the line that implements it.
+3. Faded example. The same pattern with the key lines replaced by `# TODO`.
+4. Generate. Empty stubs with signatures and docstrings. The learner fills these in. pytest on the module is the check.
+5. Self-explain. Three to five prompts that start with "Explain why".
+6. Retrieval cards. Five to ten lines of `Q: ...` / `A: ...`.
 
-`supervised/neural_networks/transformer/transformer.ipynb` is one pass of this outline. Its implementation is not written yet.
+The first line of the notebook is `Prerequisites / expertise: ...`. If the topic is familiar, say to skip Worked example and Faded example and go to Generate. If it is new, name it and say to do worked, then faded, then generate. RoPE, LoRA, and attention are new.
 
-Run a notebook from the folder that holds it when it imports a sibling `.py` file.
+Do not compare a library inside the notebook. pytest does that, against NumPy, scikit-learn, SciPy, PyTorch, or tiktoken when that library is the reference.
+
+At most one concept diagram, with tensor shapes written on it, and one plot. No decorative images. An interactive widget is for two or three topics, such as attention, and is not the default.
+
+Attempt Generate yourself before asking a model to write it. An AI-written explanation is an answer key.
+
+The notebooks that already follow this sequence are the ones next to the new modules, including [attention](supervised/neural_networks/transformer/transformer.ipynb). Older notebooks are not all converted yet.
 
 ## Notebook outputs
 
