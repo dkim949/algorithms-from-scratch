@@ -1,27 +1,8 @@
 # Transformer
 
-An outline in the notebook template. The attention formula is written. There is no training loop and no module yet.
-
-```mermaid
-flowchart LR
-  tokens[tokens] --> attn[scaled dot-product attention]
-  attn --> ffn[feed-forward]
-  ffn --> next[next token]
-```
-
-Status: **outline** = notes only; **planned** = not written.
-
-## Contents
+Generic attention block. The from-scratch GPT list is `llm/internals/`, which links here instead of copying the code.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|
-| Transformer notebook | [transformer.ipynb](transformer.ipynb) | outline | Sectioned notes for attention, multi-head attention, and the encoder-decoder stack. |
-| Transformer module | — | planned | A NumPy forward pass for one attention block. |
-
-## How to read this folder
-
-Read the notebook after the [recurrent nets](../rnn/README.md). The from-scratch GPT list is [llm/internals](../../../llm/internals/README.md). This folder stays the generic block.
-
-## Prerequisites
-
-The [MLP](../mlp/README.md) and matrix multiplication. No extra packages for the notes.
+| Attention | [attention.py](attention.py) | done | Scaled dot-product, multi-head, causal mask. Pytest checks the formula. |
+| Notebook | [transformer.ipynb](transformer.ipynb) | done | Worked, faded, and generate steps for the same block. |

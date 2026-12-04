@@ -1,36 +1,13 @@
 # Linear models
 
-A line fit two ways. Both modules standardize columns with NumPy, then add an intercept of ones. Gradient descent starts from a seeded normal draw. The normal equation solves the same scaled system with `numpy.linalg.solve`.
-
-```mermaid
-flowchart LR
-  X[features] --> scale[standardize]
-  scale --> gd[gradient descent]
-  scale --> ne[normal equation]
-  gd --> yhat[prediction]
-  ne --> yhat
-```
-
-Status: **done** = file is in the tree; **planned** = not written.
-
-## Contents
+Squared error, a logit, and penalties. Pytest compares the solvers. Notebooks do not.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|
-| Gradient descent | [linear_regression_gradient_descent.py](linear_regression_gradient_descent.py) | done | Walk downhill on mean squared error from a seeded start. |
-| Normal equation | [linear_regression_normal_equation.py](linear_regression_normal_equation.py) | done | Solve the scaled least-squares system in one step. |
-| Comparison notebook | [linear_regression.ipynb](linear_regression.ipynb) | done | Fit both modules on one cloud of points. Run it from this folder. |
-| Logistic regression | — | planned | Classify with log loss and a sigmoid. |
-| Ridge and lasso | — | planned | Add an L2 or L1 penalty to the same loss. |
-| Elastic net | — | planned | Mix the two penalties. |
-| Polynomial regression | — | planned | Expand features, then fit the same line in that space. |
-
-## How to read this folder
-
-1. The gradient-descent module.
-2. The normal-equation module.
-3. The notebook, from this directory, so the imports resolve.
-
-## Prerequisites
-
-[Gradient descent](../../foundations/optimization/03_gradient_descent.ipynb). The notebook also imports scikit-learn to draw a regression sample and for an unfinished in-notebook exercise class. The two `.py` modules do not import it. Pytest checks that the two fits agree.
+| Gradient descent | [linear_regression_gradient_descent.py](linear_regression_gradient_descent.py) | done | Seeded descent on standardized columns. |
+| Normal equation | [linear_regression_normal_equation.py](linear_regression_normal_equation.py) | done | One linear solve for the same line. |
+| Comparison notebook | [linear_regression.ipynb](linear_regression.ipynb) | done | The original side-by-side notebook. Not yet in the learning-science format. |
+| Logistic regression | [logistic_regression.py](logistic_regression.py) | done | Sigmoid and binary cross-entropy. |
+| Ridge and lasso | [ridge_lasso_regression.py](ridge_lasso_regression.py) | done | An L2 closed form and an L1 coordinate descent. |
+| Elastic net | [elastic_net.py](elastic_net.py) | done | The mixture of those two penalties. |
+| Polynomial regression | [polynomial_regression.py](polynomial_regression.py) | done | Powers of each column, then least squares. |
