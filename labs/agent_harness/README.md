@@ -1,6 +1,29 @@
 # Agent harness
 
-Planned exercises for a small assistant loop. This lab needs Python 3.11. The [root environment](../../README.md) is Python 3.8.10.
+Planned exercises for a small assistant loop. This lab needs Python 3.11. The [root environment](../../README.md) is Python 3.8.10 and is end of life.
+
+```mermaid
+flowchart LR
+  prompt[prompt] --> tool[tool call]
+  tool --> result[tool result]
+  result --> prompt
+  prompt --> stop[step or token limit]
+```
+
+| Topic | File | Status | Idea |
+|---|---|---|---|
+| Tool-result loop | — | planned | Call a tool, append the result, and stop when the model answers. |
+| Run limits with JSONL resume | — | planned | Stop at a step or token limit and resume from a JSONL transcript. |
+| Chat-history packing | — | planned | Trim earlier turns so the prompt fits a context budget. |
+| Evidence cards | — | planned | Answer from retrieved snippets and show each snippet. |
+
+## How to read this folder
+
+The tool loop first, then limits and resume, then packing, then evidence cards.
+
+## Prerequisites
+
+Python 3.11. The [GPT track](../../supervised/neural_networks/gpt/README.md) is the from-scratch model. This lab is the loop around a library model.
 
 ## Environment
 
@@ -13,12 +36,3 @@ source .venv/bin/activate
 ```
 
 Install this lab's dependencies in that environment when the exercises are added.
-
-## Planned exercises
-
-| Exercise | What it implements |
-|---|---|
-| Tool-result loop | Call a tool, append the tool result, and continue until the model returns a final answer. |
-| Run limits with JSONL resume | Stop a run at a step or token limit and resume it from a JSONL transcript. |
-| Chat-history packing | Trim earlier turns so the prompt fits a context budget. |
-| Mini assistant with evidence cards | Answer from retrieved snippets and show each snippet as an evidence card. |

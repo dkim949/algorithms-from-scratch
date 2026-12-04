@@ -2,6 +2,36 @@
 
 Learn how tensors, gradients and layers fit together in PyTorch. The three numbered notebooks progress from tensor operations to image and sequence classification.
 
+```mermaid
+flowchart LR
+  tensors[01 tensors] --> models[02 models]
+  models --> rnn[03 names RNN]
+  tensors --> cuda[CUDA polynomial]
+  tensors --> gpu[GPU check]
+```
+
+| Topic | File | Status | Idea |
+|---|---|---|---|
+| Tensors | [notebooks/01_tensor_basics.ipynb](notebooks/01_tensor_basics.ipynb) | done | Operations, autograd, and a training loop. |
+| Models | [notebooks/02_build_models.ipynb](notebooks/02_build_models.ipynb) | done | An `nn.Module`, then a CNN. |
+| Names RNN | [notebooks/03_rnn.ipynb](notebooks/03_rnn.ipynb) | done | Predict the language of a surname. |
+| CUDA fit | [notebooks/cuda_polynomial_fit.ipynb](notebooks/cuda_polynomial_fit.ipynb) | done | Fit a polynomial with CUDA tensors. |
+| Dense nets | [notebooks/dense_neural_networks.ipynb](notebooks/dense_neural_networks.ipynb) | done | A dense net written with NumPy, in this lab. |
+| GPU check | [notebooks/gpu_check.ipynb](notebooks/gpu_check.ipynb) | done | A matrix workload and a short YOLO run. Needs CUDA. |
+| Graph nets | [notebooks/graph_neural_networks.ipynb](notebooks/graph_neural_networks.ipynb) | done | Link prediction on Cora. Needs extra libraries. |
+| Softmax regression | [notebooks/softmax_regression.ipynb](notebooks/softmax_regression.ipynb) | done | Softmax regression on MNIST. |
+
+## How to read this folder
+
+1. `01_tensor_basics.ipynb`
+2. `02_build_models.ipynb`
+3. `03_rnn.ipynb`
+4. The CUDA and GPU notebooks only when a GPU is available.
+
+## Prerequisites
+
+A separate Python 3.11 environment, not the root 3.8 pin. Saved outputs that contained a local path were removed from the tensor, GPU, and graph notebooks.
+
 ## Environment
 
 From the repository root, create a Python 3.11 environment for this lab.

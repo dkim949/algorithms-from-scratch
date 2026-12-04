@@ -1,6 +1,23 @@
 # Algorithms from Scratch
 
-Study machine learning through Python implementations, framework exercises, and projects with real datasets.
+Study machine learning by reading small Python implementations, then compare them with a library or a real dataset.
+
+The format for a new exercise is in [CONTRIBUTING.md](CONTRIBUTING.md). Copy [templates/module_template.py](templates/module_template.py) or [templates/notebook_template.ipynb](templates/notebook_template.ipynb).
+
+## Map
+
+```mermaid
+flowchart TD
+  foundations --> supervised
+  foundations --> unsupervised
+  foundations --> reinforcement
+  foundations --> stats[statistics_and_eval]
+  supervised --> llm[LLM from scratch]
+  stats --> llm
+  labs --> gpu[GPU literacy]
+```
+
+Applied work sits beside this path. It uses a dataset or an API and does not introduce a new algorithm. See [applied](applied/README.md).
 
 ## Start here
 
@@ -10,18 +27,38 @@ Study machine learning through Python implementations, framework exercises, and 
 
 ## Learning index
 
-| Area | Examples | What you will do |
+In the folder tables, **done** means the exercise file is in the tree, **outline** means notes without an implementation, and **planned** means the idea is listed and not written. Done does not mean the tests re-ran that notebook. The pytest job covers linear regression, the CART classifier, and a loss check on the multilayer perceptron.
+
+| Area | Read first | What you will do |
 |---|---|---|
-| Foundations | [Classification metrics](foundations/basics/classification_metrics.ipynb) · [Sorting](foundations/data_manipulation/sorting.ipynb) · [Linear programming](foundations/optimization/04_linear_programming.ipynb) | Plot a precision–recall curve, implement sorting algorithms, or solve a constrained optimization problem. |
-| Supervised algorithms | [Decision trees](supervised/tree_based/decision_tree.ipynb) · [SVM](supervised/svm/svm.ipynb) · [CNN](supervised/neural_networks/cnn/cnn.ipynb) | Implement tree splits and an SVM update. The CNN exercise compares NumPy operations with Keras layers. |
-| LLM from scratch (planned) | [GPT](supervised/neural_networks/gpt/) | Planned notebooks for a minimal GPT, byte-pair encoding, RoPE with a KV cache, token-by-token generation, and LoRA. |
-| Unsupervised learning | [Latent Dirichlet allocation](unsupervised/latent_dirichlet_allocation.ipynb) · [Latent semantic indexing](unsupervised/latent_semantic_indexing.ipynb) | Inspect a Gibbs sampler in the LDA exercise. The LSI exercise uses scikit-learn TF-IDF and truncated SVD on the same BBC corpus. |
-| Library labs | [PyTorch](labs/pytorch/README.md) · [NLP with scikit-learn](labs/nlp/README.md) · [GLMs with statsmodels](labs/statsmodels/README.md) · [ResNet with Keras](labs/keras/README.md) | Practice with a library. Each lab describes its environment and data. |
-| Applied | [Premier League analysis and prediction](applied/epl/README.md) · [Credit card clustering](applied/credit_card_clustering/README.md) | Analyze match results with Streamlit or compare clustering methods on cardholder data. |
+| Foundations | [foundations](foundations/README.md) | Metrics, probability, sorting, convexity, gradient descent, linear programming. |
+| Supervised | [supervised](supervised/README.md) | Linear models, a CART tree, an SVM notebook, and neural nets split by family. |
+| LLM from scratch | [GPT track](supervised/neural_networks/gpt/README.md) | Planned: a minimal GPT, byte-pair encoding, RoPE with a KV cache, token-by-token generation, and LoRA. |
+| Unsupervised | [unsupervised](unsupervised/README.md) | An LDA Gibbs sampler and LSI on the BBC corpus. Clustering and PCA are planned. |
+| Statistics, eval, causal inference | [statistics_and_eval](statistics_and_eval/README.md) | Planned: resampling, hypothesis tests, sequential tests, causal inference, LLM evaluation. |
+| Reinforcement | [reinforcement](reinforcement/README.md) | Planned: tabular Q-learning and a deep Q-network. |
+| Library labs | [labs](labs/README.md) | PyTorch, Keras, statsmodels, scikit-learn NLP, a local model, an agent loop. |
+| Applied | [applied](applied/README.md) | Premier League results, credit-card clustering, and a market-data notebook. |
+
+## Roadmap
+
+### LLM from scratch
+
+The reading order is in [supervised/neural_networks/gpt](supervised/neural_networks/gpt/README.md): a minimal GPT, a byte-pair encoder, rotary positions with a key/value cache, token-by-token generation, and LoRA. That track wants Python 3.11. The [local model lab](labs/local_llm/README.md) and the [agent loop lab](labs/agent_harness/README.md) are the library-side companions. How to measure those models is planned in [statistics_and_eval/llm_eval](statistics_and_eval/llm_eval/README.md).
+
+### Statistics, evaluation, and causal inference
+
+[statistics_and_eval](statistics_and_eval/README.md) is where uncertainty and claims about effects will live. The order is resampling, hypothesis tests, sequential tests, causal inference, then LLM evaluation. Probability practice that is already written stays in [foundations/probability](foundations/probability/README.md).
+
+### GPU literacy
+
+Start with [tensor basics](labs/pytorch/notebooks/01_tensor_basics.ipynb), then the [CUDA polynomial fit](labs/pytorch/notebooks/cuda_polynomial_fit.ipynb) and the [GPU check](labs/pytorch/notebooks/gpu_check.ipynb). The GPU notebook expects a CUDA device. Saved outputs that contained a local machine path were removed.
 
 ## Environment and data
 
-The original exercises use [Python 3.8.10](.python-version) and the [pinned root dependencies](requirements.txt). From the repository root on macOS or Linux:
+The original exercises use [Python 3.8.10](.python-version) and the [pinned root dependencies](requirements.txt). Python 3.8 is end of life. Those pins stay so the older notebooks keep a known set of packages. New tests run on Python 3.11 with [requirements-dev.txt](requirements-dev.txt). GitHub Actions runs `pytest` on that file.
+
+From the repository root on macOS or Linux, for the original notebooks:
 
 ```sh
 python3.8 -m venv .venv
@@ -30,11 +67,22 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-Shared sample CSVs are in [data/](data/). Project guides give the working directory and dataset for each exercise. The PyTorch and NLP labs each use a separate Python 3.11 environment. Some older exercises need local adjustments, such as the Windows font path in the classification metrics notebook.
+For the tests:
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Shared sample CSVs are in [data/](data/). They are tracked on purpose. Other CSV dumps stay ignored. Each project guide gives the working directory and the dataset. The PyTorch and NLP labs each use a separate Python 3.11 environment.
+
+Clear notebook outputs before committing. [CONTRIBUTING.md](CONTRIBUTING.md) has the `nbstripout` command, and [pyproject.toml](pyproject.toml) holds the strip settings. The classification-metrics notebook no longer stores a local username in its outputs. Its first code cell still points at a Windows font file; change that path on your machine.
 
 ## Adding an exercise
 
-Keep an implementation beside the notebook that imports it. Put framework tutorials in `labs/` and dataset-specific applications in `applied/`. Use `snake_case` filenames and number lessons when they have a reading order. Open each notebook with its learning goal and any data or environment it needs. Keep empty files and outlines out of the learning index.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md). Keep an implementation beside the notebook that imports it. Put framework tutorials in `labs/` and dataset or API applications in `applied/`. Use `snake_case` filenames and number lessons when they have a reading order. Keep empty files out of the tree and record the idea in the folder README.
 
 ## License
 
