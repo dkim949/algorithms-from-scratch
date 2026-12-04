@@ -12,8 +12,11 @@ flowchart TD
   foundations --> unsupervised
   foundations --> reinforcement
   foundations --> stats[statistics_and_eval]
-  supervised --> llm[LLM from scratch]
+  supervised --> llm
   stats --> llm
+  llm --> internals
+  llm --> harness[agent_harness]
+  llm --> local[local_llm]
   labs --> gpu[GPU literacy]
 ```
 
@@ -27,24 +30,24 @@ Applied work sits beside this path. It uses a dataset or an API and does not int
 
 ## Learning index
 
-In the folder tables, **done** means the exercise file is in the tree, **outline** means notes without an implementation, and **planned** means the idea is listed and not written. Done does not mean the tests re-ran that notebook. The pytest job covers linear regression, the CART classifier, and a loss check on the multilayer perceptron.
+In the folder tables, **done** means the exercise file is in the tree, **outline** means notes without an implementation, and **planned** means the idea is listed and not written. Done does not mean the tests re-ran that notebook. GitHub Actions runs the pytest suite on Python 3.11.
 
 | Area | Read first | What you will do |
 |---|---|---|
 | Foundations | [foundations](foundations/README.md) | Metrics, probability, sorting, convexity, gradient descent, linear programming. |
-| Supervised | [supervised](supervised/README.md) | Linear models, a CART tree, an SVM notebook, and neural nets split by family. |
-| LLM from scratch | [GPT track](supervised/neural_networks/gpt/README.md) | Planned: a minimal GPT, byte-pair encoding, RoPE with a KV cache, token-by-token generation, and LoRA. |
-| Unsupervised | [unsupervised](unsupervised/README.md) | An LDA Gibbs sampler and LSI on the BBC corpus. Clustering and PCA are planned. |
+| Supervised | [supervised](supervised/README.md) | Linear models, trees, an SVM notebook, and neural nets by family. A small GPT is not in this tree. |
+| LLM | [llm](llm/README.md) | Internals you implement, plus a harness and a local model you only run. |
+| Unsupervised | [unsupervised](unsupervised/README.md) | LDA, LSI, clustering, PCA, and exact t-SNE. |
 | Statistics, eval, causal inference | [statistics_and_eval](statistics_and_eval/README.md) | Planned: resampling, hypothesis tests, sequential tests, causal inference, LLM evaluation. |
-| Reinforcement | [reinforcement](reinforcement/README.md) | Planned: tabular Q-learning and a deep Q-network. |
-| Library labs | [labs](labs/README.md) | PyTorch, Keras, statsmodels, scikit-learn NLP, a local model, an agent loop. |
+| Reinforcement | [reinforcement](reinforcement/README.md) | Tabular Q-learning. A deep Q-network is still planned. |
+| Library labs | [labs](labs/README.md) | PyTorch, Keras, statsmodels, and scikit-learn NLP. |
 | Applied | [applied](applied/README.md) | Premier League results, credit-card clustering, and a market-data notebook. |
 
 ## Roadmap
 
 ### LLM from scratch
 
-The reading order is in [supervised/neural_networks/gpt](supervised/neural_networks/gpt/README.md): a minimal GPT, a byte-pair encoder, rotary positions with a key/value cache, token-by-token generation, and LoRA. That track wants Python 3.11. The [local model lab](labs/local_llm/README.md) and the [agent loop lab](labs/agent_harness/README.md) are the library-side companions. How to measure those models is planned in [statistics_and_eval/llm_eval](statistics_and_eval/llm_eval/README.md).
+The map is [llm](llm/README.md). [Internals](llm/internals/README.md) is the from-scratch list: a minimal GPT, byte-pair encoding, RoPE with a KV cache, token-by-token generation, LoRA, int8 weights, and a parameter-to-memory count. Attention is already the [transformer module](supervised/neural_networks/transformer/attention.py). [Agent harness](llm/agent_harness/README.md) and [local LLM](llm/local_llm/README.md) are for tools and served models. How to score a model is planned in [statistics_and_eval/llm_eval](statistics_and_eval/llm_eval/README.md).
 
 ### Statistics, evaluation, and causal inference
 
@@ -78,7 +81,7 @@ python -m pytest
 
 Shared sample CSVs are in [data/](data/). They are tracked on purpose. Other CSV dumps stay ignored. Each project guide gives the working directory and the dataset. The PyTorch and NLP labs each use a separate Python 3.11 environment.
 
-Clear notebook outputs before committing. [CONTRIBUTING.md](CONTRIBUTING.md) has the `nbstripout` command, and [pyproject.toml](pyproject.toml) holds the strip settings. The classification-metrics notebook no longer stores a local username in its outputs. Its first code cell still points at a Windows font file; change that path on your machine.
+Clear notebook outputs before committing. [CONTRIBUTING.md](CONTRIBUTING.md) has the `nbstripout` command, and [pyproject.toml](pyproject.toml) holds the strip settings. The classification-metrics notebook no longer stores a local username in its outputs, and it no longer points at a Windows font file.
 
 ## Adding an exercise
 

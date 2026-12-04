@@ -1,6 +1,6 @@
 # LLM evaluation
 
-Score a model on a fixed set of items, and put an interval on the difference versus another model. No files yet. Running a local model is the [local LLM lab](../../labs/local_llm/README.md). This folder is the measurement.
+Score a model on a fixed set of items, and put an interval on the difference versus another model. No files yet. Running a local model is [llm/local_llm](../../llm/local_llm/README.md). This folder is the measurement.
 
 ```mermaid
 flowchart LR
@@ -27,4 +27,4 @@ The fixed set first. A metric without a frozen set moves when the set moves. The
 
 ## Prerequisites
 
-[Resampling](../resampling/README.md). The [GPT track](../../supervised/neural_networks/gpt/README.md) and the [local LLM lab](../../labs/local_llm/README.md) produce the systems this folder would score. Neither is required to write the bootstrap.
+[Resampling](../resampling/README.md). [llm/internals](../../llm/internals/README.md) and [llm/local_llm](../../llm/local_llm/README.md) are the systems this folder would score. Neither is required to write the bootstrap.

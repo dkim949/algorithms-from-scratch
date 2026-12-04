@@ -20,7 +20,7 @@ Status: **outline** = notes only; **planned** = not written.
 
 ## How to read this folder
 
-Read the notebook after the [recurrent nets](../rnn/README.md). Then open the [GPT plan](../gpt/README.md), which is the causal version of this stack.
+Read the notebook after the [recurrent nets](../rnn/README.md). The from-scratch GPT list is [llm/internals](../../../llm/internals/README.md). This folder stays the generic block.
 
 ## Prerequisites
 
