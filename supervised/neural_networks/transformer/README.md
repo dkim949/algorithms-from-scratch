@@ -1,6 +1,6 @@
 # Transformer
 
-Generic attention block. The from-scratch GPT list is `llm/internals/`, which links here instead of copying the code.
+Generic attention block. The from-scratch GPT list is `llm/model_from_scratch/`, which links here instead of copying the code.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|

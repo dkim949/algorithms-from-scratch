@@ -22,7 +22,7 @@ Status: **done** = file is in the tree; **outline** = notes only; **planned** = 
 | Linear models | [linear_models](linear_models/README.md) | done | Squared-error line by gradient descent and by the normal equation. |
 | Trees | [tree_based](tree_based/README.md) | done | A Gini CART classifier, plus a notebook that builds a depth-1 stump. |
 | SVM | [svm](svm/README.md) | done | A notebook that implements an SVM update. |
-| Neural networks | [neural_networks](neural_networks/README.md) | done | MLP, CNN, recurrent nets, and a transformer block. A small GPT is under [llm/internals](../llm/internals/README.md). |
+| Neural networks | [neural_networks](neural_networks/README.md) | done | MLP, CNN, recurrent nets, and a transformer block. A small GPT is under [llm/model_from_scratch](../llm/model_from_scratch/README.md). |
 
 ## How to read this folder
 

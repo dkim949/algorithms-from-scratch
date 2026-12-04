@@ -14,9 +14,9 @@ flowchart TD
   foundations --> stats[statistics_and_eval]
   supervised --> llm
   stats --> llm
-  llm --> internals
-  llm --> harness[agent_harness]
-  llm --> local[local_llm]
+  llm --> scratch[model_from_scratch]
+  llm --> serve[inference_and_serving]
+  llm --> agents[agents_and_tools]
   labs --> gpu[GPU literacy]
 ```
 
@@ -36,7 +36,7 @@ In the folder tables, **done** means the exercise file is in the tree, **outline
 |---|---|---|
 | Foundations | [foundations](foundations/README.md) | Metrics, probability, sorting, convexity, gradient descent, linear programming. |
 | Supervised | [supervised](supervised/README.md) | Linear models, trees, an SVM notebook, and neural nets by family. A small GPT is not in this tree. |
-| LLM | [llm](llm/README.md) | Internals you implement, plus a harness and a local model you only run. |
+| LLM | [llm](llm/README.md) | Build the model, run a pretrained model, or build with a model. |
 | Unsupervised | [unsupervised](unsupervised/README.md) | LDA, LSI, clustering, PCA, and exact t-SNE. |
 | Statistics, eval, causal inference | [statistics_and_eval](statistics_and_eval/README.md) | Planned: resampling, hypothesis tests, sequential tests, causal inference, LLM evaluation. |
 | Reinforcement | [reinforcement](reinforcement/README.md) | Tabular Q-learning. A deep Q-network is still planned. |
@@ -47,7 +47,7 @@ In the folder tables, **done** means the exercise file is in the tree, **outline
 
 ### LLM from scratch
 
-The map is [llm](llm/README.md). [Internals](llm/internals/README.md) is the from-scratch list: a minimal GPT, byte-pair encoding, RoPE with a KV cache, token-by-token generation, LoRA, int8 weights, and a parameter-to-memory count. Attention is already the [transformer module](supervised/neural_networks/transformer/attention.py). [Agent harness](llm/agent_harness/README.md) and [local LLM](llm/local_llm/README.md) are for tools and served models. How to score a model is planned in [statistics_and_eval/llm_eval](statistics_and_eval/llm_eval/README.md).
+The map is [llm](llm/README.md). [model_from_scratch](llm/model_from_scratch/README.md) is where you implement BPE, RoPE with a KV cache, a minimal GPT, LoRA, and int8 arithmetic. Attention is already the [transformer module](supervised/neural_networks/transformer/attention.py). [inference_and_serving](llm/inference_and_serving/README.md) runs a pretrained model, including an already-quantized file. [agents_and_tools](llm/agents_and_tools/README.md) is tool use, retrieval, and an eval harness. How to score a model is also planned in [statistics_and_eval/llm_eval](statistics_and_eval/llm_eval/README.md).
 
 ### Statistics, evaluation, and causal inference
 

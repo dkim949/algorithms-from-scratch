@@ -14,15 +14,16 @@ The layout is shallow: `category/topic/file`, about three levels.
 | `unsupervised/` | The exercise has no prediction target. Topic-model notebooks stay beside `unsupervised/bbc/` because they tell the reader to run in that folder. |
 | `reinforcement/` | The exercise is control with reward. |
 | `statistics_and_eval/` | The exercise is uncertainty, a test, a causal contrast, or an evaluation of a model. |
-| `llm/internals/` | You implement an LLM mechanism: a small GPT, a tokenizer, RoPE, LoRA, quantization. Attention stays in `supervised/neural_networks/transformer/`. |
-| `llm/agent_harness/` and `llm/local_llm/` | You use a tool or a served model. Date the note and name the tool version. |
+| `llm/model_from_scratch/` | You implement an LLM mechanism: BPE, RoPE, a small GPT, LoRA, int8 arithmetic. Attention stays in `supervised/neural_networks/transformer/`. |
+| `llm/inference_and_serving/` | You run a pretrained model, including an already-quantized file. Date the note and name the runtime version. |
+| `llm/agents_and_tools/` | You build with a model: tools, MCP, loops, RAG, an eval harness. Date the note and name the tool version. |
 | `labs/` | The exercise teaches a library that is not an LLM harness. PyTorch and the NLP lab keep their own environments. |
 | `applied/` | The point is a dataset or an API, not a new algorithm. |
 | `utils/` | The code is shared loading or preprocessing, not a second copy of a model. |
 | `templates/` | The file is a skeleton, not an exercise. |
 | `tests/` | The file checks a from-scratch module with pytest. |
 
-Do not add `supervised/nlp/`. A scikit-learn text classifier belongs in `labs/nlp/`. A from-scratch language model belongs in `llm/internals/`. Do not add another folder level under the ones already here.
+Do not add `supervised/nlp/`. A scikit-learn text classifier belongs in `labs/nlp/`. A from-scratch language model belongs in `llm/model_from_scratch/`. Do not add another folder level under the ones already here.
 
 There is no `foundations/linear_algebra/` folder yet. Add it when the first note exists. Until then, list the idea in the foundations README.
 

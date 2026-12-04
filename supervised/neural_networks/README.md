@@ -1,6 +1,6 @@
 # Neural networks
 
-A small GPT is not here. It is under `llm/internals/`.
+A small GPT is not here. It is under `llm/model_from_scratch/`.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|

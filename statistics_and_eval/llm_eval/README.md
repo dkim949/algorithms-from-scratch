@@ -1,6 +1,6 @@
 # LLM evaluation
 
-No files yet. Running a model is [llm/local_llm](../../llm/local_llm/README.md). This folder is the measurement.
+No files yet. Running a model is [llm/inference_and_serving](../../llm/inference_and_serving/README.md). This folder is the measurement.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|
