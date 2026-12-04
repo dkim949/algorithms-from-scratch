@@ -9,13 +9,13 @@ The project includes [match results](data/epl_results.csv) from August 1993 to A
 With the [root Python 3.8 environment](../../README.md) active, install Streamlit for the apps. The notebook also imports XGBoost for its final model.
 
 ```sh
-cd projects/epl
+cd applied/epl
 python -m pip install "streamlit==1.24.1" xgboost
 ```
 
 ## Run
 
-From `projects/epl/`, choose one entry point.
+From `applied/epl/`, choose one entry point.
 
 | Exercise | Command |
 |---|---|

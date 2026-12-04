@@ -4,14 +4,14 @@ Compare K-means, DBSCAN, OPTICS, hierarchical clustering, and Gaussian mixtures 
 
 ## Data and environment
 
-Use the [root Python environment](../../README.md). Supply the credit card customer dataset at `projects/credit_card_clustering/data/credit_card/cc_general.csv`. The notebook expects a `CUST_ID` column and numerical spending and activity features such as `BALANCE` and `PURCHASES`.
+Use the [root Python environment](../../README.md). Supply the credit card customer dataset at `applied/credit_card_clustering/data/credit_card/cc_general.csv`. The notebook expects a `CUST_ID` column and numerical spending and activity features such as `BALANCE` and `PURCHASES`.
 
 ## Run
 
 From the repository root, start Jupyter in the project directory.
 
 ```sh
-cd projects/credit_card_clustering
+cd applied/credit_card_clustering
 jupyter lab clustering.ipynb
 ```
 
