@@ -52,7 +52,8 @@ logs/
 !data/iris.csv
 !data/california_housing.csv
 
-# Lab and project dependency lists and sample inputs.
+# Dependency lists and sample inputs stay tracked.
+!/requirements-dev.txt
 !/labs/pytorch/requirements.txt
 !/labs/nlp/naive_bayes_news_clf/requirements.txt
 !/labs/nlp/naive_bayes_news_clf/data/

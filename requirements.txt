@@ -1,3 +1,5 @@
+# Pinned for the original Python 3.8.10 notebooks. Python 3.8 is end of life.
+# Leave these pins in place. New tests use Python 3.11 and requirements-dev.txt.
 # Python 3.8 호환 기본 패키지
 numpy==1.23.5
 pandas==1.5.3
