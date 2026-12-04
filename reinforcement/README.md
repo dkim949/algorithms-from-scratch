@@ -1,6 +1,6 @@
 # Reinforcement learning
 
-No implementation is in this folder. The empty modules were removed.
+Tabular Q-learning is implemented. A deep Q-network stays planned: it needs a stable function approximator and is not a small extra on the table.
 
 ```mermaid
 flowchart LR
@@ -16,8 +16,8 @@ Status: **planned** = not written.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|
-| Q-learning | — | planned | A table of action values, updated from one transition at a time. |
-| Deep Q-network | — | planned | The same target, with a net instead of a table, after the MLP is familiar. |
+| Q-learning | [q_learning.py](q_learning.py) | done | A table of action values on an empty grid. |
+| Deep Q-network | — | planned | The same target, with a net instead of a table. Left off until the MLP is the easy part. |
 
 ## How to read this folder
 
