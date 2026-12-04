@@ -2,4 +2,5 @@
 # The root requirements.txt file stays pinned for the original Python 3.8 notebooks.
 # Python 3.8 is end of life; do not add new exercises to that pin set.
 numpy==1.26.4
+pandas==2.2.3
 pytest==8.3.4
