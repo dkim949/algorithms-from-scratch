@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.nbstripout]
+extra_keys = [
+    "metadata.widgets",
+    "metadata.execution",
+    "cell.metadata.execution",
+    "cell.metadata.widgets",
+]

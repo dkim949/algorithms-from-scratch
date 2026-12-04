@@ -1,55 +1,59 @@
-# Python 가상환경
+# Python virtual environments
 .venv/
 venv/
 
-# Python 캐시
+# Python cache
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Jupyter Notebook 체크포인트
+# Jupyter checkpoints
 .ipynb_checkpoints/
 
-# 시스템 파일
+# System files
 .DS_Store
 
-# IDE/에디터 설정 (선택 사항)
+# Editor settings
 .vscode/
 .idea/
 
-# pyenv 버전 파일은 보통 포함시킴 (.python-version)
-# requirements.txt 등도 포함시킴
-
-# 데이터 파일
-*.csv
+# Bulky generated files. Small teaching tables are un-ignored below.
 *.tsv
 *.parquet
 *.pkl
 *.pickle
 *.joblib
-*.json
 *.xlsx
 *.xls
 *.feather
 *.h5
 *.npz
 *.npy
-*.txt
 *.img
 *.png
 *.jpeg
 *.jpg
 *.gif
 
-# 대용량 파일 폴더 (예: raw data)
-data/
+# CSV and plain-text dumps are ignored, except the teaching samples.
+*.csv
+*.txt
+*.json
+
+# Raw data directories. `data/*` (not `data/`) so the exceptions below can match.
+data/*
 datasets/
 outputs/
 artifacts/
 checkpoints/
 logs/
 
-# 재배치한 예제의 의존성 목록과 배포 데이터
+# Shared sample tables used by the exercises.
+!data/iris.csv
+!data/california_housing.csv
+
+# Dependency lists and sample inputs stay tracked.
+!/requirements-dev.txt
 !/labs/pytorch/requirements.txt
 !/labs/nlp/naive_bayes_news_clf/requirements.txt
 !/labs/nlp/naive_bayes_news_clf/data/
@@ -58,10 +62,10 @@ logs/
 !/labs/nlp/naive_bayes_news_clf/data/raw/sample.txt
 !/labs/nlp/naive_bayes_news_clf/data/processed/
 !/labs/nlp/naive_bayes_news_clf/data/processed/sample.txt
-!/projects/epl/data/
-/projects/epl/data/**
-!/projects/epl/data/epl_results.csv
-!/projects/epl/data/raw/
-!/projects/epl/data/raw/sample.txt
-!/projects/epl/data/processed/
-!/projects/epl/data/processed/sample.txt
+!/applied/epl/data/
+/applied/epl/data/**
+!/applied/epl/data/epl_results.csv
+!/applied/epl/data/raw/
+!/applied/epl/data/raw/sample.txt
+!/applied/epl/data/processed/
+!/applied/epl/data/processed/sample.txt
