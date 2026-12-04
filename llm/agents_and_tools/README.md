@@ -1,11 +1,13 @@
-# Agent harness
+# Agents and tools
 
-Using tools, not implementing the model. Date every note and name the tool version. As of 2026-12-04 no harness library is pinned and no exercise is written.
+Build with a model.
+
+Use a model to call tools, retrieve text, or score a run. Date every note and name the tool version. As of 2026-12-04 no library is pinned and no exercise is written.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|
 | Tool-result loop | — | planned | Call a tool, append the result, and stop when the model answers. |
-| MCP | — | planned | Talk to one tool server and record the version of the protocol you used. |
-| Run limits | — | planned | Stop at a step or token limit and resume from a transcript. |
-| Chat packing | — | planned | Trim earlier turns so the prompt fits a context budget. |
-| Evidence cards | — | planned | Answer from retrieved snippets and show each snippet. |
+| MCP | — | planned | Talk to one tool server and record the protocol version. |
+| Agent loop | — | planned | Repeat until a stop condition, with a step limit. |
+| RAG | — | planned | Answer from retrieved snippets and show each snippet. |
+| Eval harness | — | planned | Score a fixed set of items and record the grader version. |

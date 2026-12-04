@@ -1,9 +1,12 @@
-# Local LLM
+# Inference and serving
 
-Running and serving a model. Date every note and name the runtime version. As of 2026-12-04 no runtime is pinned and no exercise is written. Do not commit weights.
+Run a pretrained model.
+
+Download or load an open model and measure it. Date every note and name the runtime version. As of 2026-12-04 no runtime is pinned and no exercise is written. Do not commit weights. Implementing int8 arithmetic belongs in `model_from_scratch/`.
 
 | Topic | File | Status | Idea |
 |---|---|---|---|
-| Serve a local model | — | planned | Connect to a local server and record memory and tokens per second. |
-| Few-shot check | — | planned | Score a fixed set of item ids, including ids that got worse. |
-| Load an adapter | — | planned | Attach a LoRA file the server already accepts. Training the adapter is in internals. |
+| Load an open model | — | planned | Download a pretrained model with Hugging Face and record the library version. |
+| Run a quantized file | — | planned | Serve a GGUF (or similar) file with llama.cpp or Ollama and record that tool's version. |
+| Memory and speed | — | planned | Measure resident memory and tokens per second on the machine you used. |
+| Load an adapter | — | planned | Attach a LoRA file the server already accepts. Training the adapter is in `model_from_scratch/`. |
