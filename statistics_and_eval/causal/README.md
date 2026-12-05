@@ -10,3 +10,4 @@ From-scratch estimators. Each notebook states when the contrast is identified an
 | Instrumental variables | [instrumental_variables.py](instrumental_variables.py) | done | Two-stage least squares. |
 | Regression discontinuity | [regression_discontinuity.py](regression_discontinuity.py) | done | Sharp local linear jump at a cutoff. |
 | Double ML | [double_ml.py](double_ml.py) | done | Cross-fit AIPW and a partially linear residual slope. |
+| Identification | [identification.md](identification.md) | note | Potential outcomes, and why a randomized experiment does not need a second design. |

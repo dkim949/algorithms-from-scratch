@@ -22,8 +22,7 @@ Status: **planned** = not written.
 | Resampling | [resampling](resampling/README.md) | planned | Bootstrap intervals, permutation tests, and cross-validation as resampling. |
 | Hypothesis tests | [hypothesis_testing](hypothesis_testing/README.md) | planned | A null, a p-value, and what multiple looks do to the error rate. |
 | Sequential tests | [sequential_testing](sequential_testing/README.md) | planned | Optional stopping and an always-valid p-value. |
-| Causal methods | [causal](causal/README.md) | done | DiD, synthetic control, IPW, IV, a sharp discontinuity, and cross-fit AIPW. |
-| Identification notes | [causal_inference](causal_inference/README.md) | planned | Potential outcomes and the distinction between a contrast and a flexible fit. |
+| Causal methods | [causal](causal/README.md) | done | DiD, synthetic control, IPW, IV, a sharp discontinuity, cross-fit AIPW, and the identification note. |
 | LLM evaluation | [llm_eval](llm_eval/README.md) | planned | A fixed item set and a paired interval on a metric delta. |
 
 ## How to read this folder
@@ -31,7 +30,7 @@ Status: **planned** = not written.
 1. Resampling.
 2. Hypothesis tests.
 3. Sequential tests.
-4. [Causal methods](causal/README.md), then the identification notes.
+4. [Causal methods](causal/README.md).
 5. LLM evaluation, which reuses the bootstrap and a fixed set of items.
 
 ## Prerequisites
