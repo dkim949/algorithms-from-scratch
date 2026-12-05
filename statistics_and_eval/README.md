@@ -1,6 +1,6 @@
 # Statistics, evaluation, and causal inference
 
-Nothing here is implemented yet. The folder is the roadmap for uncertainty, for tests that can stop early, for contrasts that support a causal claim, and for scoring a language model.
+Causal estimators are in [causal](causal/README.md). The other folders are still roadmaps for uncertainty, sequential tests, and scoring a language model.
 
 Probability practice that already exists stays in [foundations/probability](../foundations/probability/README.md). This tree starts where a result needs an error bar or a comparison.
 
@@ -22,7 +22,8 @@ Status: **planned** = not written.
 | Resampling | [resampling](resampling/README.md) | planned | Bootstrap intervals, permutation tests, and cross-validation as resampling. |
 | Hypothesis tests | [hypothesis_testing](hypothesis_testing/README.md) | planned | A null, a p-value, and what multiple looks do to the error rate. |
 | Sequential tests | [sequential_testing](sequential_testing/README.md) | planned | Optional stopping and an always-valid p-value. |
-| Causal inference | [causal_inference](causal_inference/README.md) | planned | Potential outcomes, a randomized contrast, and two observational sketches. |
+| Causal methods | [causal](causal/README.md) | done | DiD, synthetic control, IPW, IV, a sharp discontinuity, and cross-fit AIPW. |
+| Identification notes | [causal_inference](causal_inference/README.md) | planned | Potential outcomes and the distinction between a contrast and a flexible fit. |
 | LLM evaluation | [llm_eval](llm_eval/README.md) | planned | A fixed item set and a paired interval on a metric delta. |
 
 ## How to read this folder
@@ -30,7 +31,7 @@ Status: **planned** = not written.
 1. Resampling.
 2. Hypothesis tests.
 3. Sequential tests.
-4. Causal inference.
+4. [Causal methods](causal/README.md), then the identification notes.
 5. LLM evaluation, which reuses the bootstrap and a fixed set of items.
 
 ## Prerequisites
