@@ -38,7 +38,9 @@ def two_stage_least_squares(outcome, regressors, instruments):
     fitted, *_ = np.linalg.lstsq(instruments, regressors, rcond=None)
     projected = instruments @ fitted
     # Step 2: regress the outcome on the projected regressors.
-    coefficients, *_ = np.linalg.lstsq(projected, outcome, rcond=None)
+    coefficients, _, rank, _ = np.linalg.lstsq(projected, outcome, rcond=None)
+    if rank < regressors.shape[1]:
+        raise ValueError("The instruments do not identify all regressor coefficients.")
     return coefficients
 
 

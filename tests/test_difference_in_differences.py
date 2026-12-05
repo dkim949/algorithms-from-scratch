@@ -1,6 +1,7 @@
 """2x2 DiD matches OLS. Staggered TWFE does not, when effects grow with exposure."""
 
 import numpy as np
+import pytest
 import pandas as pd
 import statsmodels.formula.api as smf
 
@@ -87,4 +88,21 @@ def test_staggered_twfe_is_not_the_instantaneous_effect_when_exposure_matters():
     # later group's onset and with comparisons that use the already-treated
     # early group as a control, so it is not 5.
     assert abs(long_contrast - 5.0) < 1e-8
-    assert abs(twfe - long_contrast) > 1.0
+    # Removing group and time means gives sum(D_res * Y) / sum(D_res**2) = 1.
+    assert twfe == pytest.approx(1.0)
+
+
+def test_event_window_keeps_only_the_requested_reference_period():
+    units = np.repeat(np.arange(6), 6)
+    times = np.tile(np.arange(6), 6)
+    cohort = np.where(units < 3, 2., np.nan)
+    effects = event_study(4. * (times >= cohort), units, times, cohort, leads=1, lags=1)
+    assert effects == pytest.approx({0: 4., 1: 4.})
+
+
+def test_sparse_panel_converges_to_fixed_effects_slope():
+    units = np.repeat(np.arange(36), 3)
+    times = units + np.tile([0, 1, 2], 36)
+    treatment = ((units % 2 == 0) & (times > units)).astype(float)
+    outcome = 15 * units + 0.2 * times + 2 * treatment
+    assert twfe_effect(outcome, units, times, treatment) == pytest.approx(2., abs=1e-7)

@@ -24,6 +24,8 @@ def sharp_local_linear(outcome, running, cutoff, bandwidth):
     """Return the jump at ``cutoff`` from a triangular local linear fit."""
     outcome = np.asarray(outcome, dtype=float).reshape(-1)
     running = np.asarray(running, dtype=float).reshape(-1)
+    if not np.isfinite(bandwidth) or bandwidth <= 0:
+        raise ValueError("Bandwidth must be positive and finite.")
     centered = running - cutoff
     window = np.abs(centered) <= bandwidth
     if np.sum(window) < 4:
@@ -35,7 +37,9 @@ def sharp_local_linear(outcome, running, cutoff, bandwidth):
     # Step 2: triangular kernel, K(u) = (1 - |u|)_+ with u = x / h.
     weights = np.clip(1.0 - np.abs(side) / bandwidth, 0.0, None)
     scale = np.sqrt(weights)
-    coefficients, *_ = np.linalg.lstsq(design * scale[:, None], outcome[window] * scale, rcond=None)
+    coefficients, _, rank, _ = np.linalg.lstsq(design * scale[:, None], outcome[window] * scale, rcond=None)
+    if rank < 4:
+        raise ValueError("Each side needs two distinct running values with positive weight.")
     return float(coefficients[2])
 
 

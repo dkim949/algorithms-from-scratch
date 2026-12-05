@@ -34,8 +34,6 @@ def _with_intercept(covariates):
 
 
 def _ols_predict(train_x, train_y, test_x):
-    if len(train_y) == 0:
-        return np.zeros(len(test_x))
     design = _with_intercept(train_x)
     coefficients, *_ = np.linalg.lstsq(design, np.asarray(train_y, dtype=float), rcond=None)
     return _with_intercept(test_x) @ coefficients
@@ -48,6 +46,8 @@ def _propensity_predict(train_x, train_d, test_x, seed):
 
 
 def _folds(n_rows, n_folds, seed):
+    if not 2 <= n_folds <= n_rows:
+        raise ValueError("Cross-fitting needs between 2 and n_rows folds.")
     order = np.random.default_rng(seed).permutation(n_rows)
     return np.array_split(order, n_folds)
 
@@ -58,14 +58,18 @@ def aipw_ate(covariates, treatment, outcome, n_folds=2, seed=0):
     covariates = np.asarray(covariates, dtype=float)
     treatment = np.asarray(treatment, dtype=float).reshape(-1)
     outcome = np.asarray(outcome, dtype=float).reshape(-1)
+    if not np.all(np.isin(treatment, [0, 1])):
+        raise ValueError("AIPW treatment must be binary.")
     scores = np.zeros(len(outcome))
     for fold, test_index in enumerate(_folds(len(outcome), n_folds, seed)):
         train_index = np.setdiff1d(np.arange(len(outcome)), test_index, assume_unique=False)
+        treated = treatment[train_index] == 1
+        control = ~treated
+        if not (treated.any() and control.any()):
+            raise ValueError("Each training fold needs both treatment arms.")
         propensity = _propensity_predict(
             covariates[train_index], treatment[train_index], covariates[test_index], seed + fold
         )
-        treated = treatment[train_index] == 1
-        control = ~treated
         mu1 = _ols_predict(
             covariates[train_index][treated], outcome[train_index][treated], covariates[test_index]
         )
@@ -102,7 +106,8 @@ def partial_linear_dml(covariates, treatment, outcome, n_folds=2, seed=0):
         treatment_residual[test_index] = treatment[test_index] - treatment_hat
         outcome_residual[test_index] = outcome[test_index] - outcome_hat
     denominator = float(np.dot(treatment_residual, treatment_residual))
-    if denominator == 0.0:
+    tolerance = np.finfo(float).eps * max(covariates.shape) * np.linalg.norm(treatment)
+    if np.linalg.norm(treatment_residual) <= tolerance:
         raise ValueError("Treatment residual has no variation.")
     return float(np.dot(treatment_residual, outcome_residual) / denominator)
 

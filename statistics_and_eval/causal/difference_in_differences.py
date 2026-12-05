@@ -50,19 +50,20 @@ def att_2x2(outcome, treated, post):
 def twoway_demean(values, unit, time):
     """Residual after unit and time means. Iterated, so unbalanced panels work."""
     residual = np.asarray(values, dtype=float).reshape(-1).copy()
-    unit = np.asarray(unit)
-    time = np.asarray(time)
-    for _ in range(50):
-        previous = residual.copy()
-        for label in np.unique(unit):
-            mask = unit == label
-            residual[mask] -= residual[mask].mean()
-        for label in np.unique(time):
-            mask = time == label
-            residual[mask] -= residual[mask].mean()
-        if np.max(np.abs(residual - previous)) < 1e-12:
-            break
-    return residual
+    _, unit_index, unit_counts = np.unique(unit, return_inverse=True, return_counts=True)
+    _, time_index, time_counts = np.unique(time, return_inverse=True, return_counts=True)
+    tolerance = 1e-12 * np.max(np.abs(residual))
+    for _ in range(10_000):
+        unit_means = np.bincount(unit_index, weights=residual) / unit_counts
+        residual -= unit_means[unit_index]
+        time_means = np.bincount(time_index, weights=residual) / time_counts
+        residual -= time_means[time_index]
+        # Removing time means can reintroduce unit means on an unbalanced panel.
+        unit_means = np.bincount(unit_index, weights=residual) / unit_counts
+        remaining_time_means = np.bincount(time_index, weights=residual) / time_counts
+        if max(abs(unit_means).max(), abs(remaining_time_means).max()) <= tolerance:
+            return residual
+    raise RuntimeError("Two-way demeaning did not converge.")
 
 
 def twfe_effect(outcome, unit, time, treated):
@@ -70,7 +71,7 @@ def twfe_effect(outcome, unit, time, treated):
     treated_residual = twoway_demean(np.asarray(treated, dtype=float), unit, time)
     outcome_residual = twoway_demean(outcome, unit, time)
     denominator = float(np.dot(treated_residual, treated_residual))
-    if denominator == 0.0:
+    if np.linalg.norm(treated_residual) <= 1e-10 * np.linalg.norm(treated):
         raise ValueError("Treatment has no within-unit-and-time variation.")
     return float(np.dot(treated_residual, outcome_residual) / denominator)
 
@@ -80,21 +81,30 @@ def event_study(outcome, unit, time, cohort, leads=2, lags=2, omitted=-1):
     """Coefficients on time relative to each unit's first treated period.
 
     ``cohort`` is that first period, or NaN when the unit is never treated.
-    The omitted relative time is the reference (default -1).
+    The omitted relative time is the reference (default -1). Keep never-treated
+    rows and treated-cohort observations inside the specified event window.
     """
     outcome = np.asarray(outcome, dtype=float).reshape(-1)
     unit = np.asarray(unit)
     time = np.asarray(time, dtype=float)
     cohort = np.asarray(cohort, dtype=float)
     relative = time - cohort
+    if not -leads <= omitted <= lags or leads < 0 or lags < 0 or leads + lags == 0:
+        raise ValueError("Choose a nonempty event window containing the omitted period.")
+    keep = np.isnan(cohort) | ((relative >= -leads) & (relative <= lags))
+    relative, unit, time, outcome = relative[keep], unit[keep], time[keep], outcome[keep]
+    if not np.any(relative == omitted):
+        raise ValueError("The reference period has no observations.")
     horizons = [h for h in range(-leads, lags + 1) if h != omitted]
-    columns = [(np.nan_to_num(relative, nan=1e18) == h).astype(float) for h in horizons]
+    columns = [(relative == h).astype(float) for h in horizons]
     design = np.column_stack(columns)
     demeaned = np.column_stack(
         [twoway_demean(design[:, j], unit, time) for j in range(design.shape[1])]
     )
     outcome_residual = twoway_demean(outcome, unit, time)
-    coefficients, *_ = np.linalg.lstsq(demeaned, outcome_residual, rcond=None)
+    coefficients, _, rank, _ = np.linalg.lstsq(demeaned, outcome_residual, rcond=None)
+    if rank < len(horizons):
+        raise ValueError("Event-time coefficients are not identified in this window.")
     return {horizon: float(value) for horizon, value in zip(horizons, coefficients)}
 
 

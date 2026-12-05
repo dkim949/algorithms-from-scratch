@@ -27,9 +27,12 @@ def test_propensity_tracks_sklearn_logistic_regression():
     covariates, treatment, outcome = _draw(n_rows=800, seed=1)
     del outcome
     ours = propensity_scores(covariates, treatment, n_iterations=800, seed=0)
-    reference = LogisticRegression(max_iter=500).fit(covariates, treatment.astype(int))
+    reference = LogisticRegression(penalty=None, max_iter=500, tol=1e-10).fit(covariates, treatment.astype(int))
     theirs = reference.predict_proba(covariates)[:, 1]
-    assert np.corrcoef(ours, theirs)[0, 1] > 0.98
+    np.testing.assert_allclose(ours, np.clip(theirs, 0.01, 0.99), atol=1e-5)
+    treated = np.average(covariates[treatment], axis=0, weights=1 / ours[treatment])
+    controls = np.average(covariates[~treatment], axis=0, weights=1 / (1 - ours[~treatment]))
+    assert np.max(np.abs(treated - controls) / covariates.std(axis=0)) < 0.1
 
 
 def test_matching_att_is_near_the_constant_effect():

@@ -1,6 +1,7 @@
 """2SLS matches a statsmodels second stage and is closer to the truth than OLS."""
 
 import numpy as np
+import pytest
 import statsmodels.api as sm
 
 from statistics_and_eval.causal.instrumental_variables import two_stage_least_squares
@@ -26,3 +27,9 @@ def test_2sls_matches_statsmodels_and_beats_ols():
     assert np.allclose(ours, reference, atol=1e-8)
     assert abs(ours[1] - 3.0) < 0.15
     assert abs(ordinary[1] - 3.0) > abs(ours[1] - 3.0)
+
+
+def test_intercept_alone_cannot_identify_a_slope():
+    x = np.array([-1., 1., -1., 1.])
+    with pytest.raises(ValueError, match="identify"):
+        two_stage_least_squares(3 * x, np.c_[np.ones(4), x], np.ones((4, 1)))

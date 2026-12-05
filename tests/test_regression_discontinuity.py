@@ -1,6 +1,7 @@
 """Local linear RD matches weighted least squares and a known jump."""
 
 import numpy as np
+import pytest
 import statsmodels.api as sm
 
 from statistics_and_eval.causal.regression_discontinuity import sharp_local_linear
@@ -21,3 +22,9 @@ def test_sharp_rd_recovers_the_jump_and_matches_statsmodels():
     reference = sm.WLS(outcome[window], design, weights=weights).fit().params[2]
     assert abs(ours - reference) < 1e-6
     assert abs(ours - 1.5) < 0.15
+
+
+@pytest.mark.parametrize("running", [[0.1, 0.2, 0.3, 0.4, 0.5], [-1., -0.5, 0.5, 1.]])
+def test_local_design_needs_positive_weight_variation_on_both_sides(running):
+    with pytest.raises(ValueError, match="positive weight"):
+        sharp_local_linear(np.full(len(running), 8.), running, 0, 1)
