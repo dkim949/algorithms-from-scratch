@@ -51,7 +51,7 @@ The map is [llm](llm/README.md). [model_from_scratch](llm/model_from_scratch/REA
 
 ### Statistics, evaluation, and causal inference
 
-[statistics_and_eval](statistics_and_eval/README.md) is where uncertainty and claims about effects will live. The order is resampling, hypothesis tests, sequential tests, causal inference, then LLM evaluation. Probability practice that is already written stays in [foundations/probability](foundations/probability/README.md).
+[statistics_and_eval](statistics_and_eval/README.md) is where uncertainty and claims about effects will live. Implemented contrasts are in [statistics_and_eval/causal](statistics_and_eval/causal/README.md). Resampling, hypothesis tests, and sequential tests are still planned, then LLM evaluation. Probability practice that is already written stays in [foundations/probability](foundations/probability/README.md).
 
 ### GPU literacy
 
