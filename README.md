@@ -38,7 +38,7 @@ In the folder tables, **done** means the exercise file is in the tree, **outline
 | Supervised | [supervised](supervised/README.md) | Linear models, trees, an SVM notebook, and neural nets by family. A small GPT is not in this tree. |
 | LLM | [llm](llm/README.md) | Build the model, run a pretrained model, or build with a model. |
 | Unsupervised | [unsupervised](unsupervised/README.md) | LDA, LSI, clustering, PCA, and exact t-SNE. |
-| Statistics, eval, causal inference | [statistics_and_eval](statistics_and_eval/README.md) | Planned: resampling, hypothesis tests, sequential tests, causal inference, LLM evaluation. |
+| Statistics, eval, causal inference | [statistics_and_eval](statistics_and_eval/README.md) | DiD, synthetic control, IPW, IV, regression discontinuity, and double ML. Resampling and sequential tests are still planned. |
 | Reinforcement | [reinforcement](reinforcement/README.md) | Tabular Q-learning. A deep Q-network is still planned. |
 | Library labs | [labs](labs/README.md) | PyTorch, Keras, statsmodels, and scikit-learn NLP. |
 | Applied | [applied](applied/README.md) | Premier League results, credit-card clustering, and a market-data notebook. |
@@ -51,7 +51,7 @@ The map is [llm](llm/README.md). [model_from_scratch](llm/model_from_scratch/REA
 
 ### Statistics, evaluation, and causal inference
 
-[statistics_and_eval](statistics_and_eval/README.md) is where uncertainty and claims about effects will live. The order is resampling, hypothesis tests, sequential tests, causal inference, then LLM evaluation. Probability practice that is already written stays in [foundations/probability](foundations/probability/README.md).
+[statistics_and_eval](statistics_and_eval/README.md) is where uncertainty and claims about effects will live. Implemented contrasts are in [statistics_and_eval/causal](statistics_and_eval/causal/README.md). Resampling, hypothesis tests, and sequential tests are still planned, then LLM evaluation. Probability practice that is already written stays in [foundations/probability](foundations/probability/README.md).
 
 ### GPU literacy
 

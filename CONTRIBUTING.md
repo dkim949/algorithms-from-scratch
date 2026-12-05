@@ -13,7 +13,7 @@ The layout is shallow: `category/topic/file`, about three levels.
 | `supervised/neural_networks/` | The exercise is one network family: `mlp`, `cnn`, `rnn`, or `transformer`. |
 | `unsupervised/` | The exercise has no prediction target. Topic-model notebooks stay beside `unsupervised/bbc/` because they tell the reader to run in that folder. |
 | `reinforcement/` | The exercise is control with reward. |
-| `statistics_and_eval/` | The exercise is uncertainty, a test, a causal contrast, or an evaluation of a model. |
+| `statistics_and_eval/` | The exercise is uncertainty, a test, or an evaluation of a model. A causal contrast or an identification note goes in `statistics_and_eval/causal/`. |
 | `llm/model_from_scratch/` | You implement an LLM mechanism: BPE, RoPE, a small GPT, LoRA, int8 arithmetic. Attention stays in `supervised/neural_networks/transformer/`. |
 | `llm/inference_and_serving/` | You run a pretrained model, including an already-quantized file. Date the note and name the runtime version. |
 | `llm/agents_and_tools/` | You build with a model: tools, MCP, loops, RAG, an eval harness. Date the note and name the tool version. |
