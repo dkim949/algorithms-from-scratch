@@ -28,3 +28,13 @@ def test_l1_ratio_zero_matches_ridge():
     elastic = ElasticNet(alpha=1.5, l1_ratio=0.0, n_iterations=400).fit(X, y)
     ridge = RidgeRegression(alpha=1.5).fit(X, y)
     assert np.allclose(elastic.predict(X), ridge.predict(X), atol=1e-4)
+
+
+def test_constant_feature_matches_dropping_that_column():
+    x = np.arange(6.0)[:, None]
+    y = x.ravel()
+    augmented = np.c_[x, np.ones(len(x))]
+    for model in (ElasticNet(l1_ratio=1), LassoRegression(), RidgeRegression(alpha=0)):
+        expected = model.fit(x, y).predict(x)
+        actual = model.fit(augmented, y).predict(augmented)
+        np.testing.assert_allclose(actual, expected, atol=1e-12)

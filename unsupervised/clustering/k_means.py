@@ -50,6 +50,7 @@ class KMeans:
                 else:
                     centers[cluster] = members.mean(axis=0)
         self.cluster_centers_ = centers
+        labels = self.predict(X)
         self.labels_ = labels
         self.inertia_ = float(
             np.sum((X - centers[labels]) ** 2)

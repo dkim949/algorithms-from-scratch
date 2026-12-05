@@ -1,6 +1,7 @@
 """Attention should match the scaled-dot-product formula and hide future tokens."""
 
 import numpy as np
+import pytest
 
 from supervised.neural_networks.transformer.attention import (
     causal_mask,
@@ -41,3 +42,14 @@ def test_one_head_with_identity_maps_matches_scaled_attention():
     mixed, _weights = multi_head_attention(tokens, eye, eye, eye, eye, n_heads=1)
     direct, _direct_weights = scaled_dot_product_attention(tokens, tokens, tokens)
     assert np.allclose(mixed, direct)
+
+
+def test_mask_excludes_even_a_higher_logit_and_rejects_empty_rows():
+    q = np.ones((1, 1))
+    k = np.array([[-2e9], [0.]])
+    v = np.array([[1.], [9.]])
+    output, weights = scaled_dot_product_attention(q, k, v, [[True, False]])
+    np.testing.assert_array_equal(output, [[1.]])
+    np.testing.assert_array_equal(weights, [[1., 0.]])
+    with pytest.raises(ValueError, match="visible key"):
+        scaled_dot_product_attention(q, k, v, [[False, False]])

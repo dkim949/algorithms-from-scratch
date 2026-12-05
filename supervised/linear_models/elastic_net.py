@@ -52,7 +52,8 @@ class ElasticNet:
                 residual = centered - X_scaled @ weights
                 rho = X_scaled[:, j] @ (residual + weights[j] * X_scaled[:, j])
                 norm = X_scaled[:, j] @ X_scaled[:, j]
-                weights[j] = _soft_threshold(rho, l1) / (norm + l2)
+                if norm > 0:
+                    weights[j] = _soft_threshold(rho, l1) / (norm + l2)
         self.coef_ = weights
         return self
 

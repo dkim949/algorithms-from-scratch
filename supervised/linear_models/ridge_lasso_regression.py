@@ -64,6 +64,9 @@ class RidgeRegression:
         X_scaled, y, self.mean_, self.scale_ = _prepare(X, y)
         self.intercept_ = float(np.mean(y))
         centered = y - self.intercept_
+        if self.alpha == 0:
+            self.coef_ = np.linalg.lstsq(X_scaled, centered, rcond=None)[0]
+            return self
         gram = X_scaled.T @ X_scaled
         penalty = self.alpha * np.eye(X_scaled.shape[1])
         self.coef_ = np.linalg.solve(gram + penalty, X_scaled.T @ centered)
@@ -102,7 +105,8 @@ class LassoRegression:
                 residual = centered - X_scaled @ weights
                 rho = X_scaled[:, j] @ (residual + weights[j] * X_scaled[:, j])
                 norm = X_scaled[:, j] @ X_scaled[:, j]
-                weights[j] = _soft_threshold(rho, self.alpha) / norm
+                if norm > 0:
+                    weights[j] = _soft_threshold(rho, self.alpha) / norm
         self.coef_ = weights
         return self
 

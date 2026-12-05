@@ -23,3 +23,11 @@ def test_single_and_complete_linkage_agree_on_this_set():
         assert len(np.unique(labels[:8])) == 1
         assert len(np.unique(labels[8:])) == 1
         assert labels[0] != labels[-1]
+
+
+def test_linkage_distinguishes_a_chain_from_a_compact_pair():
+    x = np.array([[0.], [2.], [5.], [9.]])
+    single = AgglomerativeClustering(n_clusters=2, linkage="single").fit_predict(x)
+    complete = AgglomerativeClustering(n_clusters=2, linkage="complete").fit_predict(x)
+    assert single[0] == single[2] != single[3]
+    assert complete[0] != complete[2] == complete[3]

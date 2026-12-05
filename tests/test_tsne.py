@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from unsupervised.dimensionality_reduction.t_sne import TSNE
+from unsupervised.dimensionality_reduction.t_sne import TSNE, _conditional_row
 
 
 def _two_clusters():
@@ -42,3 +42,11 @@ def test_separated_clusters_stay_closer_inside_than_across():
     within = 0.5 * (mean_pairwise(left) + mean_pairwise(right))
     between = float(np.linalg.norm(left.mean(0) - right.mean(0)))
     assert within < between
+
+
+def test_perplexity_is_invariant_to_distance_scale():
+    for scale in (1, 10_000):
+        p = _conditional_row(np.array([0., 1., 4., 9., 16.]) * scale, 0, 2)
+        assert p[0] == 0
+        positive = p[p > 0]
+        np.testing.assert_allclose(2 ** (-positive @ np.log2(positive)), 2, atol=2e-5)

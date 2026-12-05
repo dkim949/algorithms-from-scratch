@@ -65,7 +65,3 @@ logs/
 !/applied/epl/data/
 /applied/epl/data/**
 !/applied/epl/data/epl_results.csv
-!/applied/epl/data/raw/
-!/applied/epl/data/raw/sample.txt
-!/applied/epl/data/processed/
-!/applied/epl/data/processed/sample.txt

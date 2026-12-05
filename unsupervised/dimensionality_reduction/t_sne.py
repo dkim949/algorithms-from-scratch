@@ -27,15 +27,12 @@ def _conditional_row(distance_sq, index, perplexity, n_steps=50):
     beta_min = -np.inf
     beta_max = np.inf
     probabilities = np.zeros(len(distance_sq))
+    neighbors = np.arange(len(distance_sq)) != index
+    distances = distance_sq[neighbors]
+    distances = distances - distances.min()
     for _ in range(n_steps):
-        probabilities = np.exp(-distance_sq * beta)
-        probabilities[index] = 0.0
-        total = np.sum(probabilities)
-        if not np.isfinite(total) or total <= 0:
-            probabilities = np.ones(len(distance_sq))
-            probabilities[index] = 0.0
-            total = np.sum(probabilities)
-        probabilities = probabilities / total
+        probabilities[neighbors] = np.exp(-distances * beta)
+        probabilities /= probabilities.sum()
         positive = probabilities[probabilities > 0]
         entropy = float(-np.sum(positive * np.log2(positive)))
         gap = entropy - target

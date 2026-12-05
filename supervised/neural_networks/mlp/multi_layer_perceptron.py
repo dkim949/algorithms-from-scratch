@@ -12,9 +12,9 @@ For layer i,
     Z_i = A_{i-1} W_i + b_i
     A_i = tanh(Z_i)
 
-The loss on a batch of m rows is
+The loss on a batch of m rows with k outputs is
 
-    J = (1 / m) * ||A_L - y||^2
+    J = (1 / (m * k)) * ||A_L - y||^2
 
 Weights use He initialization from ``numpy.random.default_rng(seed)``.
 """
@@ -66,8 +66,8 @@ class MLP:
 
     def backward(self, X, y, learning_rate=0.01):
         """One full-batch gradient step on squared error."""
-        batch = X.shape[0]
-        grad_activation = 2.0 * (self.activations[-1] - y) / batch
+        prediction = self.activations[-1]
+        grad_activation = 2.0 * (prediction - y) / prediction.size
         for i in reversed(range(self.n_layers)):
             grad_pre = grad_activation * self.tanh_derivative(self.z_values[i])
             grad_weight = self.activations[i].T @ grad_pre

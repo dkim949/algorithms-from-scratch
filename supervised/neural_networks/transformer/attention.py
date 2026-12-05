@@ -5,7 +5,7 @@ Idea
 Each query takes a weighted sum of values. The weights are a softmax over
 scores, and each score is a dot product of a query and a key, divided by
 sqrt(d_k) so the softmax does not saturate as the key dimension grows.
-A causal mask sets future scores to a large negative number before the softmax.
+A causal mask sets future scores to negative infinity before the softmax.
 
 Math
 ----
@@ -33,7 +33,10 @@ def scaled_dot_product_attention(query, key, value, mask=None):
     """
     scores = query @ np.swapaxes(key, -1, -2) / np.sqrt(query.shape[-1])
     if mask is not None:
-        scores = np.where(mask, scores, -1e9)
+        mask = np.broadcast_to(mask, scores.shape)
+        if not np.all(np.any(mask, axis=-1)):
+            raise ValueError("Each query needs at least one visible key.")
+        scores = np.where(mask, scores, -np.inf)
     weights = softmax(scores)
     return weights @ value, weights
 
