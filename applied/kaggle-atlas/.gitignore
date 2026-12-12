@@ -1,0 +1,2 @@
+# Only the public metadata register belongs in version control.
+!/register.csv

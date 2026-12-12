@@ -1,0 +1,13 @@
+# Python 3.11, install in this lab's own virtual environment.
+duckdb==1.4.4
+numpy==2.3.5
+pandas==2.3.3
+polars==1.36.1
+pyarrow==23.0.1
+
+# Runtime dependencies of pandas and Polars.
+polars-runtime-32==1.36.1
+python-dateutil==2.9.0.post0
+pytz==2025.2
+six==1.17.0
+tzdata==2025.2

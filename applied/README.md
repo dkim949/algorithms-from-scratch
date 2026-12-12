@@ -18,6 +18,8 @@ Status: **done** = file is in the tree; **planned** = not written.
 | Premier League | [epl](epl/README.md) | done | Explore match results and estimate goals. |
 | Credit-card clustering | [credit_card_clustering](credit_card_clustering/README.md) | done | Compare library clusterers on cardholder activity. The CSV is not in git. |
 | Twelve Data | [twelve_data](twelve_data/README.md) | done | Pull a price series from the Twelve Data API. |
+| Hugging Face datasets | [hf_columnar](hf_columnar/README.md) | done | Check the same Parquet scan and reporting join in pandas, Polars, PyArrow and DuckDB. Start offline with Python 3.11. |
+| Kaggle Atlas | [kaggle-atlas](kaggle-atlas/README.md) | done | Audit 39 project records and replay synthetic checks for late revisions, forecasting and transfer. |
 | Anomaly detection | — | planned | Flag unusual rows in a table you already understand. |
 | Time series forecast | — | planned | A baseline forecast on a series, after the EPL goals model. |
 | Predictive modeling | — | planned | One held-out metric on a public table. |
